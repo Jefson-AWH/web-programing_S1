@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student registration form</title>
+</head>
+<body bgcolor="#FEEBE7">
+<h2>student registration form</h2>
+<form method="POST" onsubmit="return validateForm()">
+<label>Name:</label>
+<input type="text" name="name" id="name" style="background-color: #FCC6BB;">
+<br><br>
+
+<label>Email:</label>
+<input type="email" name="email" id="email" style="background-color: #FCC6BB;">
+<br><br>
+<label>Password:</label>
+<input type="password" name="password" id="password" style="background-color: #FCC6BB;">
+<br><br>
+<label>Age:</label>
+<input type="number" name="age" id="age" style="background-color: #FCC6BB;">
+<br><br>
+<label>Gender:</label>
+<input type="radio" name="gender" value="male"  style="accent-color: #FCC6BB;">Male
+<input type="radio" name="gender" value="female"  style="accent-color: #FCC6BB;">Female
+<br><br>
+<label>Course:</label>
+<select name="course">
+        <option>MCA</option>
+        <option>MBA</option>
+        <option>M.Tech</option>
+        <option>BCA</option>
+</select>
+<br><br>
+<label>Hobbies:</label>
+<input type="checkbox" name="hobby" value="reading"  style="accent-color: #FCC6BB;">Reading
+<input type="checkbox" name="hobby" value="sports"  style="accent-color: #FCC6BB;">Sports
+<input type="checkbox" name="hobby" value="music"  style="accent-color: #FCC6BB;">Music
+<br><br>
+<label>Address:</label><br>
+<textarea name="address" id="address" rows="4" cols="30" style="background-color: #FCC6BB;"></textarea>
+<br><br>
+<label>date of birth:</label>
+<input type="date" name="dob" id="dob">
+<br><br>
+<input type="submit" value="register" style="background-color: #FCC6BB;">
+<input type="reset" value="clear" style="background-color: #FCC6BB;">
+</form>
+<script>
+
+function validateForm()
+{
+    var name=document.getElementById("name").value;
+    var email=document.getElementById("email").value;
+    var password=document.getElementById("password").value;
+    var age=document.getElementById("age").value;
+    var address=document.getElementById("address").value;
+    var dob=document.getElementById("dob").value;
+
+    var gender=document.getElementsByName("gender");
+    var course=document.getElementsByName("course")[0].value;
+    var hobby=document.getElementsByName("hobby");
+
+    var msg="";
+    var selected=false;
+    var genderSelected=false;
+
+    if(name=="")
+    {
+        msg+="Enter your name\n";
+    }
+
+    if(email=="")
+    {
+        msg+="Enter your mail id\n";
+    }
+
+    if(password=="")
+    {
+        msg+="Enter your password\n";
+    }
+
+    if(age=="")
+    {
+        msg+="Enter your age\n";
+    }
+
+    if(address=="")
+    {
+        msg+="Enter your address\n";
+    }
+
+    if(dob=="")
+    {
+        msg+="Enter your date of birth\n";
+    }
+
+    for(var i=0;i<gender.length;i++)
+    {
+        if(gender[i].checked)
+        {
+            genderSelected=true;
+        }
+    }
+
+    if(genderSelected==false)
+    {
+        msg+="Select your gender\n";
+    }
+
+    for(var i=0;i<hobby.length;i++)
+    {
+        if(hobby[i].checked)
+        {
+            selected=true;
+        }
+    }
+
+    if(selected==false)
+    {
+        msg+="Select at least one hobby\n";
+    }
+
+    if(msg!="")
+    {
+        alert(msg);
+        return false;
+    }
+    else
+    {
+        alert("Successfully registered");
+        return true;
+    }
+}
+</script>
+</body>
+</html>
